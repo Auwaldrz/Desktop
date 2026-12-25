@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a1026" />
+  <title>Hello World | Auwal Abdullahi</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; overflow-x: hidden; color: #f8fbff; background: radial-gradient(circle at 15% 20%, #283b82 0, transparent 35%), radial-gradient(circle at 85% 80%, #52256f 0, transparent 35%), #0a1026; }
+    body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .22; background-image: radial-gradient(#fff 0.6px, transparent 0.6px); background-size: 25px 25px; }
+    .card { position: relative; width: min(100%, 760px); padding: clamp(30px, 7vw, 70px); text-align: center; border: 1px solid rgba(255,255,255,.2); border-radius: 32px; background: rgba(255,255,255,.075); box-shadow: 0 30px 90px rgba(0,0,0,.35); backdrop-filter: blur(20px); animation: enter .8s ease-out both; }
+    .badge { display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border: 1px solid rgba(124,247,206,.35); border-radius: 100px; color: #b8ffe8; background: rgba(63,221,165,.09); font-size: .8rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #65f5bb; box-shadow: 0 0 16px #65f5bb; }
+    h1 { margin: 30px 0 12px; font-size: clamp(3.7rem, 11vw, 7rem); letter-spacing: -.075em; line-height: 1.03; }
+    h1 span { display: block; background: linear-gradient(105deg, #81ffe0, #8ca8ff 50%, #ed9dff); background-clip: text; -webkit-background-clip: text; color: transparent; }
+    .intro { margin: 22px auto 10px; color: #d3dbef; font-size: clamp(1rem, 2.5vw, 1.25rem); line-height: 1.7; }
+    .name { color: white; font-weight: 800; }
+    .location { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: #b8c5e3; font-size: .98rem; }
+    button { margin-top: 38px; padding: 15px 27px; border: 0; border-radius: 14px; font: inherit; font-weight: 750; color: #0a1026; background: linear-gradient(110deg, #85ffe0, #a4b6ff); box-shadow: 0 12px 35px rgba(122,174,255,.25); cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    button:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(122,174,255,.35); }
+    button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    #message { min-height: 1.5em; margin-top: 18px; color: #b8ffe8; font-size: .95rem; }
+    footer { margin-top: 28px; color: #8e9cbb; font-size: .78rem; letter-spacing: .08em; }
+    @keyframes enter { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge"><span class="dot"></span> Welcome to my world</div>
+    <h1>Hello<span>World.</span></h1>
+    <p class="intro">I'm <span class="name">Auwal Abdullahi</span>.<br />A fresh idea, a new beginning, and endless possibilities.</p>
+    <div class="location">📍 Abuja, Nigeria</div>
+    <div><button id="helloBtn" type="button">Say Hello ✨</button></div>
+    <p id="message" aria-live="polite"></p>
+    <footer>MADE WITH ✦ CURIOSITY & CREATIVITY</footer>
+  </main>
+  <script>
+    const button = document.getElementById('helloBtn');
+    const message = document.getElementById('message');
+    button.addEventListener('click', () => {
+      message.textContent = '👋 Hello from Auwal in Abuja! Thanks for stopping by.';
+      button.textContent = 'Hello again! ✨';
+    });
+  </script>
+</body>
+</html>
